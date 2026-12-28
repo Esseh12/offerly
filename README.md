@@ -1,5 +1,9 @@
 # Offerly
 
+**[Live demo](https://useofferly.vercel.app)** · **[Try it signed in, no sign-up](https://useofferly.vercel.app/login?demo=1)** · **[API docs](https://offerly-api-efnw.onrender.com/docs)**
+
+> Demo account: `demo@offerly.dev` / `offerly-demo`. The API runs on Render's free plan, so the first request after a quiet spell can take up to a minute while it wakes.
+
 **A calm, fast tracker for your job search.** Offerly keeps track of every role you're chasing, from wishlist to offer. It puts your interviews and follow-ups in one agenda and shows you which of your efforts are actually working.
 
 ![Board](docs/screenshots/board.png)
@@ -32,7 +36,7 @@
 | **API** | Python, FastAPI, SQLAlchemy 2, Alembic, Pydantic v2, PyJWT, Argon2 |
 | **Database** | SQLite for local development, PostgreSQL in Docker and CI |
 | **Web** | React 19, TypeScript, Vite, TanStack Query, React Router, dnd-kit, cmdk |
-| **Quality** | pytest (46 tests), ruff, oxlint, GitHub Actions |
+| **Quality** | pytest (60 tests), ruff, oxlint, GitHub Actions |
 
 ## Architecture
 
