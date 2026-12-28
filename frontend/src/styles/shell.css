@@ -199,13 +199,16 @@
     height: 38px;
     display: grid;
     place-items: center;
+    flex-shrink: 0;
+    padding: 0; /* phone browsers add default button padding, which pushes the icon off-centre */
+    line-height: 0;
     border: 0;
     border-radius: 10px;
     background: none;
     color: var(--text-2);
     cursor: pointer;
   }
-  .mobile-action svg { width: 20px; height: 20px; }
+  .mobile-action svg { display: block; width: 20px; height: 20px; margin: 0; }
   .mobile-action:active { background: var(--active); }
   .mobile-new {
     width: 34px;
