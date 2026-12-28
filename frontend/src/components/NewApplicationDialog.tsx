@@ -168,7 +168,7 @@ function NewApplicationForm({ prefill, onClose, onCreated }: Props & { prefill: 
       </div>
 
       <div className="dialog-footer">
-        <span className="subtle small row" style={{ marginRight: 'auto', gap: 4 }}>
+        <span className="subtle small row kbd-hint" style={{ marginRight: 'auto', gap: 4 }}>
           <Kbd>{modKey}</Kbd>
           <Kbd>↵</Kbd> to save
         </span>

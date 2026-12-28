@@ -91,6 +91,37 @@ export default function AppShell() {
   const agendaBadge = (insights.data?.overdue_tasks ?? 0) + (insights.data?.upcoming_interviews ?? 0)
   const name = user?.full_name || user?.email || ''
 
+  const accountMenu = (close: () => void) => (
+    <>
+      <div className="menu-label menu-account">
+        <span className="truncate account-name">{user?.full_name || 'Your account'}</span>
+        <span className="truncate account-email">{user?.email}</span>
+      </div>
+      <div className="menu-label">Theme</div>
+      {THEMES.map(({ value, label, icon: Icon }) => (
+        <button
+          key={value}
+          className="menu-item"
+          role="menuitemradio"
+          aria-checked={theme === value}
+          onClick={() => {
+            setTheme(value)
+            close()
+          }}
+        >
+          <Icon />
+          {label}
+          {theme === value && <span className="check">●</span>}
+        </button>
+      ))}
+      <div className="menu-sep" />
+      <button className="menu-item" role="menuitem" onClick={logout}>
+        <LogOut />
+        Log out
+      </button>
+    </>
+  )
+
   return (
     <UIContext.Provider value={ui}>
       <div className="shell">
@@ -144,39 +175,54 @@ export default function AppShell() {
                 </button>
               )}
             >
-              {(close) => (
-                <>
-                  <div className="menu-label">Theme</div>
-                  {THEMES.map(({ value, label, icon: Icon }) => (
-                    <button
-                      key={value}
-                      className="menu-item"
-                      role="menuitemradio"
-                      aria-checked={theme === value}
-                      onClick={() => {
-                        setTheme(value)
-                        close()
-                      }}
-                    >
-                      <Icon />
-                      {label}
-                      {theme === value && <span className="check">●</span>}
-                    </button>
-                  ))}
-                  <div className="menu-sep" />
-                  <button className="menu-item" role="menuitem" onClick={logout}>
-                    <LogOut />
-                    Log out
-                  </button>
-                </>
-              )}
+              {accountMenu}
             </Menu>
           </div>
         </aside>
 
+        {/* Phones: a slim top bar and a bottom tab bar replace the sidebar. */}
+        <header className="mobile-bar">
+          <NavLink to="/board" className="mobile-brand" aria-label="Offerly home">
+            <Logo size={24} />
+            <span>Offerly</span>
+          </NavLink>
+          <button className="mobile-action" aria-label="Search" onClick={() => setPaletteOpen(true)}>
+            <Search />
+          </button>
+          <button
+            className="mobile-action mobile-new"
+            aria-label="New application"
+            onClick={() => setNewPrefill({})}
+          >
+            <Plus />
+          </button>
+          <Menu
+            align="right"
+            trigger={(t) => (
+              <button className="mobile-avatar" aria-label="Account and theme" {...t}>
+                <Avatar name={name} size={30} />
+              </button>
+            )}
+          >
+            {accountMenu}
+          </Menu>
+        </header>
+
         <main className="main">
           <Outlet />
         </main>
+
+        <nav className="tab-bar" aria-label="Main">
+          {[...NAV, { to: '/settings', label: 'Settings', icon: Settings }].map(({ to, label, icon: Icon }) => (
+            <NavLink key={to} to={to} className="tab-bar-item">
+              <span className="tab-bar-icon">
+                <Icon />
+                {to === '/agenda' && agendaBadge > 0 && <span className="tab-bar-badge">{agendaBadge}</span>}
+              </span>
+              <span>{label === 'Applications' ? 'List' : label}</span>
+            </NavLink>
+          ))}
+        </nav>
       </div>
 
       <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />

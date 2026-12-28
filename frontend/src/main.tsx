@@ -31,7 +31,8 @@ createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <QueryClientProvider client={queryClient}>
       <App />
-      <Toaster position="bottom-right" closeButton />
+      {/* On phones, toasts sit above the bottom tab bar. */}
+      <Toaster position="bottom-right" closeButton mobileOffset={{ bottom: 'calc(70px + env(safe-area-inset-bottom))' }} />
     </QueryClientProvider>
   </StrictMode>,
 )

@@ -151,12 +151,12 @@ function InterviewRow({ iv }: { iv: InterviewWithApplication }) {
         <span className="subtle small row" style={{ gap: 10 }}>
           <span className="truncate">{iv.application.role}</span>
           {iv.duration_minutes && (
-            <span className="row" style={{ gap: 3 }}>
+            <span className="row nowrap" style={{ gap: 3, flexShrink: 0 }}>
               <Clock size={12} /> {iv.duration_minutes} min
             </span>
           )}
           {iv.location && (
-            <span className="row truncate" style={{ gap: 3 }}>
+            <span className="row truncate agenda-where" style={{ gap: 3 }}>
               <MapPin size={12} /> {iv.location}
             </span>
           )}

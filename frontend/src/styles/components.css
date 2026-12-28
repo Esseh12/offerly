@@ -273,6 +273,7 @@
   border: 1px solid var(--border);
 }
 .segmented button {
+  white-space: nowrap;
   height: 26px;
   padding: 0 10px;
   border: 0;
@@ -508,4 +509,28 @@ dialog::backdrop {
   color: var(--text) !important;
   box-shadow: var(--shadow-md) !important;
   font-size: 13px !important;
+}
+
+/* ---------- Touch screens ---------- */
+@media (hover: none) {
+  /* Actions that appear on hover with a mouse stay visible on touch. */
+  .item-delete { opacity: 1; }
+  .kbd { display: none; }
+  .kbd-hint { visibility: hidden; }
+}
+@media (pointer: coarse) {
+  /* 16px stops iOS Safari zooming the page when a field is focused. */
+  .input,
+  .select,
+  .textarea,
+  .task-add input,
+  .palette-input input { font-size: 16px; }
+  .task-add input[type='date'] { font-size: 14px; width: 140px; }
+}
+@media (max-width: 900px) {
+  .dialog { width: calc(100vw - 20px); max-width: calc(100vw - 20px); max-height: calc(100dvh - 20px); }
+  .dialog-inner { max-height: calc(100dvh - 20px); }
+  .dialog-header { padding: 16px 18px 0; }
+  .dialog-body { padding: 16px 18px; }
+  .dialog-footer { padding: 12px 18px; }
 }

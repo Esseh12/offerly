@@ -314,7 +314,7 @@
   font-size: 13px;
 }
 .mk-autofill-bar > svg { width: 15px; height: 15px; color: var(--text-3); flex-shrink: 0; }
-.mk-autofill-url { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mk-autofill-url { flex: 1 1 0; width: 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .mk-autofill-btn {
   display: inline-flex;
   align-items: center;
@@ -488,7 +488,7 @@
 @media (max-width: 960px) {
   .mk-row,
   .mk-row-flip,
-  .mk-faq-teaser { grid-template-columns: 1fr; gap: 36px; }
+  .mk-faq-teaser { grid-template-columns: minmax(0, 1fr); gap: 36px; }
   .mk-row-flip .mk-row-copy { order: 0; }
   .mk-faq-teaser .mk-section-head { position: static; }
   .mk-problems,
