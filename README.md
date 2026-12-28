@@ -113,6 +113,19 @@ docker compose up --build
 docker compose exec api python -m app.seed
 ```
 
+## Deploy
+
+The frontend runs on **Vercel** and the API plus Postgres run on **Render**. Vercel forwards `/api/*` to Render from its own servers ([`frontend/vercel.json`](frontend/vercel.json)). To the browser everything is one origin, so the refresh cookie stays first-party and no CORS is needed. The marketing pages are served as static files from Vercel's CDN, so they load instantly even while the API is asleep.
+
+| Where | Setting | Value |
+|---|---|---|
+| Render | everything | [`render.yaml`](render.yaml) Blueprint: Docker service, Postgres, generated `SECRET_KEY`, `TRUSTED_PROXY_HOPS=2`, `SEED_DEMO=true` |
+| Vercel | Root Directory | `frontend` |
+| Vercel | `VITE_SITE_URL` | the site's public URL, e.g. `https://offerly.vercel.app` |
+| Vercel | `vercel.json` | the `/api` destination must match the Render service URL |
+
+Migrations run when the container starts, and the demo account is recreated each time.
+
 ### Checks
 
 ```bash

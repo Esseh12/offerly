@@ -1,0 +1,38 @@
+# Render Blueprint: the Offerly API and its Postgres database.
+# Render dashboard -> New -> Blueprint -> pick this repo. The frontend is on Vercel (frontend/vercel.json),
+# which forwards /api/* here, so browsers only ever talk to the Vercel domain.
+services:
+  - type: web
+    name: offerly-api
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: offerly-db
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true # random, generated once by Render
+      - key: COOKIE_SECURE
+        value: "true"
+      # Browser -> Vercel (/api rewrite) -> Render's load balancer -> app: two proxies append to X-Forwarded-For.
+      - key: TRUSTED_PROXY_HOPS
+        value: "2"
+      # Recreate the shared demo account on every start, so visitors always find it fresh.
+      - key: SEED_DEMO
+        value: "true"
+
+databases:
+  - name: offerly-db
+    plan: free
+    region: frankfurt
+    databaseName: offerly
+    user: offerly
+    ipAllowList: [] # no public access: only services inside Render can connect

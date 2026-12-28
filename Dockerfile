@@ -1,4 +1,4 @@
-# API image. The frontend is built separately (see frontend/).
+# API image. The frontend is deployed separately (Vercel; see frontend/vercel.json).
 FROM python:3.13-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
@@ -20,5 +20,8 @@ USER offerly
 
 EXPOSE 8000
 
-# Apply migrations, then serve.
-CMD ["sh", "-c", "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000 --proxy-headers"]
+# 1. Apply migrations.
+# 2. With SEED_DEMO=true, (re)create the public demo account, so it is fresh after every deploy or restart.
+# 3. Serve on $PORT (Render sets it; 8000 otherwise). Client IPs for rate limiting come from
+#    X-Forwarded-For, parsed by the app according to TRUSTED_PROXY_HOPS.
+CMD ["sh", "-c", "alembic upgrade head && if [ \"$SEED_DEMO\" = true ]; then python -m app.seed; fi && exec uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000}"]

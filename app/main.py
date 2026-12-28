@@ -7,7 +7,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from sqlalchemy import text
 
-from .api.deps import DbSession
+from .api.deps import DbSession, client_ip
 from .api.routes import applications, auth, autofill, insights, items, users
 from .core.config import settings
 
@@ -47,8 +47,8 @@ async def request_context(request: Request, call_next):
     elapsed_ms = (time.perf_counter() - start) * 1000
     response.headers["X-Request-ID"] = request_id
     log.info(
-        "%s %s -> %s in %.1fms request_id=%s",
-        request.method, request.url.path, response.status_code, elapsed_ms, request_id,
+        "%s %s -> %s in %.1fms ip=%s request_id=%s",
+        request.method, request.url.path, response.status_code, elapsed_ms, client_ip(request), request_id,
     )
     return response
 

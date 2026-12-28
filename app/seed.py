@@ -13,6 +13,7 @@ from datetime import UTC, date, datetime, time, timedelta
 from sqlalchemy import select
 from sqlalchemy.orm.attributes import flag_modified
 
+from .core.config import settings
 from .core.security import hash_password
 from .db import SessionLocal
 from .models import Application, Contact, Interview, StatusChange, Task, User
@@ -248,7 +249,7 @@ def build_demo(db, email: str, password: str, seed: int = 7) -> User:
 
 def main():
     parser = argparse.ArgumentParser(description="Create (or reset) a demo account full of sample data.")
-    parser.add_argument("--email", default="demo@offerly.dev")
+    parser.add_argument("--email", default=settings.demo_email)
     parser.add_argument("--password", default="offerly-demo")
     args = parser.parse_args()
     with SessionLocal() as db:

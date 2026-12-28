@@ -9,7 +9,7 @@ from ...core import security
 from ...core.config import settings
 from ...models import User
 from ...schemas.auth import TokenOut, UserCreate, UserOut
-from ..deps import DbSession, login_limiter
+from ..deps import DbSession, client_ip, login_limiter
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 
@@ -60,17 +60,25 @@ def login(
 
     Returns a short-lived access token and sets a long-lived, httpOnly refresh cookie.
     """
-    key = f"login:{request.client.host if request.client else 'unknown'}"
-    if (wait := login_limiter.retry_after(key)) is not None:
+    # Failed attempts are limited per IP, and per account too: IPs can be rotated or spoofed, but guessing
+    # one account's password stays bounded either way. The demo account's password is public, so it
+    # skips the account limit (otherwise one person could lock everyone out of the demo).
+    email = form.username.strip().lower()
+    keys = [f"login:ip:{client_ip(request)}"]
+    if email != settings.demo_email:
+        keys.append(f"login:account:{email}")
+    waits = [w for k in keys if (w := login_limiter.retry_after(k)) is not None]
+    if waits:
         raise HTTPException(
             status.HTTP_429_TOO_MANY_REQUESTS,
             "Too many login attempts. Try again shortly.",
-            headers={"Retry-After": str(wait)},
+            headers={"Retry-After": str(max(waits))},
         )
 
     user = security.authenticate(db, form.username, form.password)
     if user is None:
-        login_limiter.record(key)
+        for k in keys:
+            login_limiter.record(k)
         raise HTTPException(
             status.HTTP_401_UNAUTHORIZED, "Incorrect email or password", headers={"WWW-Authenticate": "Bearer"}
         )
