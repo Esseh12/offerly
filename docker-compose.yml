@@ -1,0 +1,32 @@
+# Postgres + API. Run: docker compose up --build
+# Then seed demo data: docker compose exec api python -m app.seed
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: offerly
+      POSTGRES_PASSWORD: offerly
+      POSTGRES_DB: offerly
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U offerly"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+    ports:
+      - "5432:5432"
+
+  api:
+    build: .
+    environment:
+      DATABASE_URL: postgresql+psycopg://offerly:offerly@db:5432/offerly
+      SECRET_KEY: ${SECRET_KEY:-local-docker-secret-not-for-production-use-only}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+
+volumes:
+  pgdata:

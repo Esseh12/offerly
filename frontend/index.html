@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Primary. The app updates title, description, canonical and robots per route (src/lib/seo.ts). -->
+    <title>Offerly: Job Application Tracker with Kanban Board &amp; Insights</title>
+    <meta
+      name="description"
+      content="Offerly is a free job application tracker. Keep every role on a kanban board, never miss an interview or follow-up, and see which applications get replies. Paste a job link to autofill."
+    />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="%SITE_URL%/" />
+
+    <!-- Icons & install -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#f7f7f8" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="application-name" content="Offerly" />
+    <meta name="apple-mobile-web-app-title" content="Offerly" />
+
+    <!-- Open Graph (LinkedIn, Slack, WhatsApp, Facebook) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Offerly" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content="%SITE_URL%/" />
+    <meta property="og:title" content="Offerly: every job application, from wishlist to offer" />
+    <meta
+      property="og:description"
+      content="One calm place for the roles you're chasing, the interviews on your calendar and what's working."
+    />
+    <meta property="og:image" content="%SITE_URL%/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Offerly's kanban board of job applications" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Offerly: every job application, from wishlist to offer" />
+    <meta
+      name="twitter:description"
+      content="Kanban board, interview agenda and insights for your job search. Paste a job link to autofill."
+    />
+    <meta name="twitter:image" content="%SITE_URL%/og-image.png" />
+    <meta name="twitter:image:alt" content="Offerly's kanban board of job applications" />
+
+    <!-- Structured data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Offerly",
+        "url": "%SITE_URL%/",
+        "image": "%SITE_URL%/og-image.png",
+        "description": "Job application tracker with a kanban board, interview agenda, follow-up tasks, job-link autofill and insights on response rates.",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Any (web browser)",
+        "browserRequirements": "Requires JavaScript",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "featureList": [
+          "Kanban board from wishlist to offer",
+          "Autofill from Greenhouse, Lever, Ashby, Workday and LinkedIn job links",
+          "Interview agenda and follow-up tasks",
+          "Response rate, funnel and best-source insights",
+          "CSV export"
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <main style="max-width: 640px; margin: 64px auto; padding: 0 24px; font-family: system-ui, sans-serif; line-height: 1.6">
+        <h1>Offerly: job application tracker</h1>
+        <p>
+          Track every job application from wishlist to offer: a kanban board, an agenda for interviews and
+          follow-ups, and insights into your response rate and best sources.
+        </p>
+        <p>Offerly needs JavaScript. Please enable it to continue.</p>
+      </main>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
